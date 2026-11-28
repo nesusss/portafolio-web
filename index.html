@@ -4,21 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arcade de desarrollo web</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main>
-    <h1>Arcade de desarrollo web</h1>
-    <p>Desarrollo Web I</p>
+  <main class="arcade">
+    <header>
+      <h1>Arcade de desarrollo web</h1>
+      <p>Desarrollo Web I</p>
+    </header>
 
-    <section>
-      <h2>Jesús David Chávez Saucedo</h2>
-      <a href="jesus-chavez/index.html">Ver portafolio de Jesús</a>
-    </section>
+    <div class="maquinas">
+      <section class="maquina azul">
+        <div class="pantalla" aria-hidden="true">JC</div>
+        <h2>Jesús David Chávez Saucedo</h2>
+        <a href="jesus-chavez/index.html" aria-label="Ver portafolio de Jesús">
+          Ver portafolio
+        </a>
+        <div class="mandos" aria-hidden="true">
+          <span class="palanca"></span><span></span><span></span><span></span>
+        </div>
+      </section>
 
-    <section>
-      <h2>Carlos Hurtado</h2>
-      <a href="carlos-hurtado/index.html">Ver portafolio de Carlos</a>
-    </section>
+      <section class="maquina roja">
+        <div class="pantalla" aria-hidden="true">CH</div>
+        <h2>Carlos Hurtado</h2>
+        <a href="carlos-hurtado/index.html" aria-label="Ver portafolio de Carlos">
+          Ver portafolio
+        </a>
+        <div class="mandos" aria-hidden="true">
+          <span class="palanca"></span><span></span><span></span><span></span>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

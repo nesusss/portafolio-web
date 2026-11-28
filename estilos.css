@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f7f8ff;
+  background:
+    radial-gradient(ellipse at 18% 85%, #0a2457, transparent 40%),
+    radial-gradient(ellipse at 82% 85%, #420b1b, transparent 40%),
+    #06070d;
+  font-family: "Courier New", monospace;
+}
+
+.arcade {
+  max-width: 980px;
+  margin: auto;
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 3.4rem);
+  text-shadow: 0 0 18px #5b8dff;
+}
+
+header p {
+  margin: 0.6rem 0 2rem;
+  color: #c9d5ef;
+}
+
+.maquinas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.azul {
+  --neon: #2995ff;
+  --sombra: #0b284d;
+}
+
+.roja {
+  --neon: #ff3155;
+  --sombra: #431224;
+}
+
+.maquina {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.1rem 1rem 0;
+  border: 3px solid var(--neon);
+  border-top-width: 12px;
+  border-radius: 10px;
+  background: linear-gradient(150deg, var(--sombra), #090b14 65%);
+  box-shadow: 0 0 20px var(--sombra);
+  transition: box-shadow 180ms ease;
+}
+
+.maquina:hover,
+.maquina:focus-within {
+  box-shadow: 0 0 26px var(--neon);
+}
+
+.pantalla {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 4px solid #262b3c;
+  border-radius: 14%;
+  background:
+    repeating-linear-gradient(transparent 0 4px, #0004 4px 5px),
+    radial-gradient(var(--sombra), #070911);
+  color: var(--neon);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: bold;
+  text-shadow: 0 0 14px var(--neon);
+}
+
+.maquina h2 {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.maquina a {
+  margin-top: auto;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--neon);
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.maquina a:hover {
+  background: var(--sombra);
+}
+
+.maquina a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.mandos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 66px;
+  margin-top: 1rem;
+  border-top: 2px solid var(--neon);
+  background: var(--sombra);
+}
+
+.mandos span {
+  width: 21px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 4px #05060b;
+}
+
+.mandos .palanca {
+  width: 19px;
+  height: 19px;
+  margin-right: 0.9rem;
+  transform: translateY(-7px);
+  box-shadow: 0 11px 0 -6px #b9c4db, 0 17px 0 -2px #05060b;
+}
+
+@media (max-width: 650px) {
+  .maquinas {
+    grid-template-columns: 1fr;
+  }
+}
