@@ -8,31 +8,35 @@
 </head>
 <body>
   <main class="arcade">
-    <header>
+    <header class="encabezado">
       <h1>Arcade de desarrollo web</h1>
       <p>Desarrollo Web I</p>
     </header>
 
     <div class="maquinas">
-      <section class="maquina azul">
-        <div class="pantalla" aria-hidden="true">JC</div>
-        <h2>Jesús David Chávez Saucedo</h2>
-        <a href="jesus-chavez/index.html" aria-label="Ver portafolio de Jesús">
-          Ver portafolio
-        </a>
-        <div class="mandos" aria-hidden="true">
-          <span class="palanca"></span><span></span><span></span><span></span>
+      <section class="maquina azul" aria-labelledby="nombre-jesus">
+        <div class="haz" aria-hidden="true"></div>
+        <div class="gabinete">
+          <div class="arte" aria-hidden="true"></div>
+          <div class="ficha">
+            <h2 id="nombre-jesus">Jesús David Chávez Saucedo</h2>
+            <a href="jesus-chavez/index.html" aria-label="Ver portafolio de Jesús">
+              Ver portafolio
+            </a>
+          </div>
         </div>
       </section>
 
-      <section class="maquina roja">
-        <div class="pantalla" aria-hidden="true">CH</div>
-        <h2>Carlos Hurtado</h2>
-        <a href="carlos-hurtado/index.html" aria-label="Ver portafolio de Carlos">
-          Ver portafolio
-        </a>
-        <div class="mandos" aria-hidden="true">
-          <span class="palanca"></span><span></span><span></span><span></span>
+      <section class="maquina roja" aria-labelledby="nombre-carlos">
+        <div class="haz" aria-hidden="true"></div>
+        <div class="gabinete">
+          <div class="arte" aria-hidden="true"></div>
+          <div class="ficha">
+            <h2 id="nombre-carlos">Carlos Hurtado</h2>
+            <a href="carlos-hurtado/index.html" aria-label="Ver portafolio de Carlos">
+              Ver portafolio
+            </a>
+          </div>
         </div>
       </section>
     </div>
