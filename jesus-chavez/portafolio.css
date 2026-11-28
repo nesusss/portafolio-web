@@ -68,3 +68,10 @@ a:focus-visible {
   outline: 2px solid white;
   outline-offset: 4px;
 }
+.actividades img.captura {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
