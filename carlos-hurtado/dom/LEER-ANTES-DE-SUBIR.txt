@@ -1,0 +1,2 @@
+Subir el contenido de este ZIP a htdocs. index.html es la página principal. La carpeta informe contiene el texto y las capturas para imprimir; no es necesaria para que funcione el sitio.
+Fotografía: Анна Нэсси, Soccer.ru / Wikimedia Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2018.jpg

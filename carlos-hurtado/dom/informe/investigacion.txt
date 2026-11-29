@@ -1,0 +1,49 @@
+INVESTIGACIÓN: MANIPULACIÓN DEL DOM CON JAVASCRIPT
+
+CARÁTULA
+Nombre: __________________________
+Materia: Programación Web I
+Docente: __________________________
+Fecha: ____________________________
+
+ÍNDICE
+1. Introducción
+2. Cambiar el contenido
+3. Modificar estilos CSS
+4. Agregar o quitar clases
+5. Consultar y modificar atributos
+6. Escuchar eventos
+7. Crear, insertar y eliminar elementos
+8. Conclusión
+
+1. Introducción
+El DOM representa los elementos de una página. JavaScript puede acceder a esos elementos y modificarlos para que la página responda a las acciones del usuario. El ejemplo es un sitio de perfil sobre Cristiano Ronaldo.
+
+2. Cambiar el contenido
+Con textContent se modifica el texto de un elemento. En el sitio cambia el texto del botón del menú entre “Menú” y “Cerrar”.
+Pegar captura 01-contenido.png.
+
+3. Modificar estilos CSS
+Con la propiedad style se pueden cambiar estilos desde JavaScript. En el sitio se agrega un contorno a un enlace o botón cuando recibe el foco y se quita al perderlo.
+Pegar captura 02-estilos.png.
+
+4. Agregar o quitar clases
+Con classList.toggle se agrega o quita una clase. En el ejemplo se usa la clase open para mostrar u ocultar el menú en pantallas pequeñas.
+Pegar captura 03-clases.png.
+
+5. Consultar y modificar atributos
+getAttribute permite consultar el valor de un atributo y setAttribute permite modificarlo. En el menú se consulta y actualiza aria-expanded para indicar si está abierto.
+Pegar captura 04-atributos.png.
+
+6. Escuchar eventos
+addEventListener permite ejecutar una función cuando sucede una acción. El sitio utiliza click al presionar un botón, focus al seleccionar un elemento con el teclado y blur al dejar de seleccionarlo.
+Pegar captura 05-eventos.png.
+
+7. Crear, insertar y eliminar elementos
+createElement crea un elemento, insertAdjacentElement lo coloca en la página y remove lo elimina. En el perfil se crea el mensaje “Habilidades destacadas” y se elimina al volver a pulsar el botón.
+Pegar captura 06-elementos.png.
+
+8. Conclusión
+El DOM permite que JavaScript cambie el contenido, el estilo y los elementos de una página sin recargarla, haciendo posible que responda al usuario.
+
+Fuentes de referencia: https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model ; https://developer.mozilla.org/es/docs/Web/API/Element/getAttribute ; https://developer.mozilla.org/es/docs/Web/API/EventTarget/addEventListener
