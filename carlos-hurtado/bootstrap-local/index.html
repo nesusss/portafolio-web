@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Sitio Random - Bootstrap en local</title>
+  <!-- Bootstrap local (carpeta css/) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <style>
+    /* Ajustes mínimos propios */
+    .slide-img { width: 100%; height: 420px; object-fit: cover; }
+    .carousel-caption-box { position: absolute; inset-inline: 0; bottom: 3.5rem; text-align: center; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .carousel-wrap { position: relative; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+    .carousel-btn.prev { inset-inline-start: .75rem; }
+    .carousel-btn.next { inset-inline-end: .75rem; }
+    .carousel-wrap .carousel-indicators { position: absolute; inset-inline: 0; bottom: 1rem; }
+    #menu { width: 100%; }
+    #menu.cerrado { display: none; }
+    @media (min-width: 768px) {
+      #menu, #menu.cerrado { display: flex; width: auto; }
+      #menu .navbar-nav { flex-direction: row; }
+      .btn-menu { display: none !important; }
+    }
+    .carousel-item { position: relative; }
+    footer { background: #1b1f23; color: #f1f3f5; }
+    footer a { color: inherit; }
+    footer .list-unstyled { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO + NAVBAR (5 opciones) -->
+  <header class="border-bottom">
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">MiSitio</a>
+        <button class="navbar-toggler btn-menu" type="button" id="btnMenu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="menu" class="cerrado">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="#acerca">Acerca de</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+
+    <!-- CAROUSEL con 4 imágenes locales -->
+    <section id="galeria" aria-label="Galería de imágenes">
+      <div class="carousel-wrap">
+        <div class="carousel" id="carrusel">
+          <div class="carousel-inner">
+            <figure class="carousel-item m-0">
+              <img src="img/slide1.jpg" class="slide-img" alt="Imagen 1: Tecnología">
+              <figcaption class="carousel-caption-box"><h2>Tecnología</h2><p>Aprendiendo Bootstrap en local</p></figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="img/slide2.jpg" class="slide-img" alt="Imagen 2: Creatividad">
+              <figcaption class="carousel-caption-box"><h2>Creatividad</h2><p>Diseños responsivos con grillas</p></figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="img/slide3.jpg" class="slide-img" alt="Imagen 3: Naturaleza">
+              <figcaption class="carousel-caption-box"><h2>Naturaleza</h2><p>Colores y componentes</p></figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="img/slide4.jpg" class="slide-img" alt="Imagen 4: Aventura">
+              <figcaption class="carousel-caption-box"><h2>Aventura</h2><p>Generado con ayuda de IA</p></figcaption>
+            </figure>
+          </div>
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrusel" aria-label="Diapositiva 1" class="active"></button>
+            <button type="button" data-bs-target="#carrusel" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#carrusel" aria-label="Diapositiva 3"></button>
+            <button type="button" data-bs-target="#carrusel" aria-label="Diapositiva 4"></button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-solid theme-inverse carousel-btn prev" id="prev" aria-label="Anterior">&#8249;</button>
+        <button type="button" class="btn btn-solid theme-inverse carousel-btn next" id="next" aria-label="Siguiente">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- CONTENIDO: 3 tarjetas con el sistema de grillas -->
+    <section id="servicios" class="container py-9">
+      <h2 class="text-center mb-2">Nuestros servicios</h2>
+      <p class="text-center mb-7">Tres tarjetas organizadas con la grilla de Bootstrap.</p>
+      <div class="row g-7">
+        <div class="col-12 md:col-6 lg:col-4">
+          <article class="card h-100">
+            <img src="img/slide1.jpg" class="card-img-top" alt="Tecnología">
+            <div class="card-body">
+              <h3 class="h5">Desarrollo web</h3>
+              <p>Creamos sitios modernos y adaptables a cualquier pantalla usando HTML, CSS y Bootstrap.</p>
+              <a href="#contacto" class="btn btn-solid theme-primary">Más información</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 md:col-6 lg:col-4">
+          <article class="card h-100">
+            <img src="img/slide2.jpg" class="card-img-top" alt="Creatividad">
+            <div class="card-body">
+              <h3 class="h5">Diseño creativo</h3>
+              <p>Interfaces limpias y atractivas, pensadas para que el usuario se sienta cómodo.</p>
+              <a href="#contacto" class="btn btn-solid theme-primary">Más información</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 md:col-12 lg:col-4">
+          <article class="card h-100">
+            <img src="img/slide3.jpg" class="card-img-top" alt="Naturaleza">
+            <div class="card-body">
+              <h3 class="h5">Consultoría</h3>
+              <p>Te ayudamos a planificar y mejorar tu proyecto digital paso a paso.</p>
+              <a href="#contacto" class="btn btn-solid theme-primary">Más información</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="py-9" style="background: var(--bs-bg-1);">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 md:col-10 lg:col-8">
+            <h2 class="text-center mb-2">Contáctanos</h2>
+            <p class="text-center mb-7">Escríbenos y te responderemos lo antes posible.</p>
+            <form action="#" method="post" id="formContacto">
+              <div class="row g-6">
+                <div class="col-12 md:col-6">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                </div>
+                <div class="col-12 md:col-6">
+                  <label for="correo" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="correo" name="correo" placeholder="nombre@correo.com" required>
+                </div>
+                <div class="col-12">
+                  <label for="asunto" class="form-label">Asunto</label>
+                  <input type="text" class="form-control" id="asunto" name="asunto" placeholder="Asunto del mensaje">
+                </div>
+                <div class="col-12">
+                  <label for="mensaje" class="form-label">Mensaje</label>
+                  <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje" required></textarea>
+                </div>
+                <div class="col-12 text-center">
+                  <button type="submit" class="btn btn-solid theme-primary">Enviar mensaje</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACERCA DE -->
+    <section id="acerca" class="container py-9">
+      <div class="row align-items-center g-7">
+        <div class="col-12 md:col-6">
+          <h2>Acerca de este sitio</h2>
+          <p>Sitio de práctica creado con Bootstrap cargado en local (sin CDN), usando navbar, carousel, tarjetas, formulario y pie de página. El código fue generado con ayuda de IA.</p>
+        </div>
+        <div class="col-12 md:col-6">
+          <img src="img/slide4.jpg" class="w-100 rounded-7" alt="Imagen de aventura">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="py-9">
+    <div class="container">
+      <div class="row g-7">
+        <div class="col-12 md:col-4">
+          <h2 class="h5">MiSitio</h2>
+          <p>Proyecto de práctica de Bootstrap en local.</p>
+        </div>
+        <div class="col-12 md:col-4">
+          <h2 class="h5">Contacto</h2>
+          <address>
+            Universidad del Valle, Bolivia<br>
+            Tel: <a href="tel:+59100000000">+591 000 00000</a><br>
+            Correo: <a href="mailto:contacto@misitio.com">contacto@misitio.com</a>
+          </address>
+        </div>
+        <div class="col-12 md:col-4">
+          <h2 class="h5">Enlaces</h2>
+          <ul class="list-unstyled">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#acerca">Acerca de</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center mb-0"><small>&copy; 2026 MiSitio. Todos los derechos reservados.</small></p>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('cerrado') === false;
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    // Carousel (el CSS de Bootstrap usa scroll-snap; este script mueve las diapositivas)
+    const inner = document.querySelector('#carrusel .carousel-inner');
+    const dots = document.querySelectorAll('#carrusel .carousel-indicators button');
+    const total = dots.length;
+    const indice = () => Math.round(inner.scrollLeft / inner.clientWidth);
+    const ir = i => inner.scrollTo({ left: ((i + total) % total) * inner.clientWidth, behavior: 'smooth' });
+    document.getElementById('prev').addEventListener('click', () => ir(indice() - 1));
+    document.getElementById('next').addEventListener('click', () => ir(indice() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    inner.addEventListener('scroll', () => {
+      const a = indice();
+      dots.forEach((d, i) => d.classList.toggle('active', i === a));
+    });
+    let auto = setInterval(() => ir(indice() + 1), 5000);
+    document.getElementById('carrusel').addEventListener('mouseenter', () => clearInterval(auto));
+
+    // Formulario (demo)
+    document.getElementById('formContacto').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('¡Gracias! Tu mensaje fue enviado (demo).');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
