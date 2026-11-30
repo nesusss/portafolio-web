@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas y Formularios</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        h2, h3 {
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .tabla-datos td {
+            background-color: grey;
+            color: white;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #ccc;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 8px 15px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>TABLAS Y FORMULARIOS</h3>
+
+    <h2>Tabla de datos</h2>
+
+    <table class="tabla-datos">
+        <tr>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+
+        <tr>
+            <td rowspan="2">4</td>
+            <td>5</td>
+            <td>6</td>
+        </tr>
+
+        <tr>
+            <td colspan="2">7</td>
+        </tr>
+    </table>
+
+    <h2>Formulario</h2>
+
+    <form action="#" method="post">
+
+        <label for="materia">Materia</label>
+        <input type="text" id="materia" name="materia" required>
+
+        <label for="docente">Docente</label>
+        <input type="text" id="docente" name="docente" required>
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+
+        <label for="universidad">Universidad</label>
+        <select id="universidad" name="universidad">
+            <option value="">Seleccione una universidad</option>
+            <option value="UNIVELLE">UNIVELLE</option>
+            <option value="UDABOL">UDABOL</option>
+            <option value="UAGRM">UAGRM</option>
+        </select>
+
+        <input type="reset" value="Limpiar">
+        <input type="submit" value="Enviar">
+
+    </form>
+
+    <h2>Etiquetas de formulario</h2>
+
+    <table>
+        <tr>
+            <th>Etiqueta</th>
+            <th>Descripción</th>
+        </tr>
+
+        <tr>
+            <td>
+                <input type="password" placeholder="Contraseña">
+            </td>
+            <td>
+                Esta etiqueta se utiliza para colocar una contraseña.
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <input type="email" placeholder="correo@ejemplo.com">
+            </td>
+            <td>
+                Esta etiqueta se utiliza para validar correos electrónicos.
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+
