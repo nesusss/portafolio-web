@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f8faff;
+  font-family: "Courier New", monospace;
+  background:
+    repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 26% 70%, #0b1d40, transparent 47%),
+    radial-gradient(ellipse at 74% 70%, #340a19, transparent 47%),
+    #05060e;
+}
+
+.arcade {
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem) 1rem 1.5rem;
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-shadow: 3px 3px #48369a, 0 0 22px #6f72ff99;
+}
+
+.encabezado p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0.3rem;
+  font-weight: bold;
+  font-size: clamp(0.95rem, 2.3vw, 1.35rem);
+}
+
+.encabezado p::before,
+.encabezado p::after {
+  content: "";
+  width: clamp(1.5rem, 10vw, 8rem);
+  height: 2px;
+}
+
+.encabezado p::before {
+  background: linear-gradient(90deg, transparent, #40c9ff);
+}
+
+.encabezado p::after {
+  background: linear-gradient(90deg, #ff365c, transparent);
+}
+
+.maquinas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 5vw, 4rem);
+  width: min(100%, 820px);
+  margin: auto;
+}
+
+.azul {
+  --neon: #44d2ff;
+  --luz: 38, 147, 255;
+  --mitad: left;
+}
+
+.roja {
+  --neon: #ff5574;
+  --luz: 255, 43, 74;
+  --mitad: right;
+}
+
+.maquina {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.gabinete {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1 / 2;
+  container-type: inline-size;
+  transition: filter 260ms ease, transform 260ms ease, opacity 260ms ease;
+}
+
+.arte {
+  position: absolute;
+  inset: 0;
+  background: url("maquinas.png") var(--mitad) center / 200% 100% no-repeat;
+  filter: drop-shadow(0 0 9px rgba(var(--luz), 0.42));
+  pointer-events: none;
+}
+
+.haz {
+  position: absolute;
+  z-index: 0;
+  inset: 0 -12% 9%;
+  background:
+    radial-gradient(ellipse at 50% 75%, rgba(var(--luz), 0.65), transparent 70%),
+    linear-gradient(180deg, #fff8, rgba(var(--luz), 0.34) 28%, transparent 93%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.ficha {
+  position: absolute;
+  inset: 63% 12% 13%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.35rem, 2.2cqw, 0.9rem);
+}
+
+.ficha h2 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(0.92rem, 6.2cqw, 1.55rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  text-shadow: 2px 2px #000;
+}
+
+.ficha a {
+  display: inline-block;
+  padding: 0.45em 0.75em;
+  border: 2px solid var(--neon);
+  border-radius: 5px;
+  background: rgba(var(--luz), 0.2);
+  box-shadow: 0 0 12px rgba(var(--luz), 0.65);
+  color: #fff;
+  font-size: clamp(0.85rem, 5.2cqw, 1.18rem);
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ficha a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.maquina:focus-within .haz {
+  opacity: 1;
+}
+
+.maquina:focus-within .gabinete {
+  filter: brightness(1.22);
+}
+
+.maquinas:has(.maquina:focus-within) .maquina:not(:focus-within) .gabinete {
+  filter: brightness(0.55) saturate(0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .maquinas:has(.maquina:hover) .maquina:not(:hover) .gabinete {
+    filter: brightness(0.53) saturate(0.65);
+  }
+
+  .maquinas:has(.maquina:hover) .maquina:not(:hover) .haz {
+    opacity: 0;
+  }
+
+  .maquinas .maquina:hover .gabinete {
+    filter: brightness(1.22) drop-shadow(0 0 14px rgba(var(--luz), 0.7));
+    transform: translateY(-4px);
+  }
+
+  .maquina:hover .haz {
+    opacity: 1;
+  }
+
+  .ficha a:hover {
+    background: rgba(var(--luz), 0.4);
+  }
+}
+
+@media (max-width: 600px) {
+  .maquinas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .maquina {
+    max-width: min(92%, 330px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haz,
+  .gabinete {
+    transition: none;
+  }
+
+  .maquinas .maquina:hover .gabinete {
+    transform: none;
+  }
+}
